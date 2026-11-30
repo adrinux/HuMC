@@ -14,16 +14,7 @@ I pronounce HuMC as 'hum'.
 
 The new-site task relies on sed, this works fine on Linux but some BSD based sed versions don't allow case insensitive search - AFAIK that includes OSX - so install gnu-sed using your preferred package manager (Brew, Macports etc).
 
-You'll need Hugo of course. You'll need a hugo-extended version to have the PostCSS asset processing in Bunait work. I use a script -- you'll find a copy at `extras/hugo-update.sh` -- derived from David Kebler's original`hugo-update` script. See the comments in`extras/hugo-update.sh` for details and links.
-
-Setup and run the hugo-update script:
-
-```bash
-chmod +x hugo-update.sh
-# Check the script contents before running it!
-sudo mv hugo-update.sh /usr/local/bin
-sudo hugo-update.sh
-```
+You'll need Hugo of course. I use a script `hugo-update.sh` -- derived from David Kebler's original`hugo-update` script. Available on [Github](https://github.com/adrinux/hugo-update-script).
 
 You'll need [Nodejs](https://nodejs.org/) installed for some asset processing.
 
@@ -145,9 +136,7 @@ Content should be edited as normal.
 
 Deployment will be assumed to be via Git.
 
-Add a post commit script to your git repository that deploys code from the staging branch to a staging site and ditto for production.
-
-(TODO: Link to my Momod project as an example of automated deployment setup. [Issue here](https://github.com/adrinux/HuMC/issues/72).)
+For example, add a post commit script to your git repository that deploys code from the staging branch to a staging site and ditto for production.
 
 ## List of available hum commands
 
@@ -165,4 +154,3 @@ Add a post commit script to your git repository that deploys code from the stagi
 ## History Note
 
 This project was originally titled `web-starter-hugo` the code of which is on the git branch `wsh-1.0`.
-
