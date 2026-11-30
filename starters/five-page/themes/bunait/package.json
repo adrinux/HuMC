@@ -7,11 +7,10 @@
     "doc": "doc"
   },
   "devDependencies": {
-    "acorn": "^8.11.3",
-    "browserslist": "^4.23.0",
-    "eslint": "^9.3.0",
-    "eslint-plugin-standard": "^4.1.0",
-    "postcss-preset-env": "^9.5.14",
+    "acorn": "^8.19.0",
+    "browserslist": "^4.29.6",
+    "eslint": "^10.16.0",
+    "postcss-preset-env": "^11.6.3",
     "postcss-reporter": "^7.1.0"
   },
   "scripts": {
@@ -24,6 +23,6 @@
   "author": "Adrian Simmons",
   "license": "MIT",
   "dependencies": {
-    "npm-check-updates": "^16.14.20"
+    "npm-check-updates": "^23.1.1"
   }
 }
