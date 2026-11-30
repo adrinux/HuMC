@@ -4,7 +4,7 @@ name = "Bunait"
 description = "A Hugo theme based on HTML5boilerplate"
 tags = []
 features = []
-min_version = "0.126.1"
+min_version = "0.170.0"
 
 [author]
 name = "Adrian Simmons"
