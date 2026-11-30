@@ -27,10 +27,21 @@ blog = "/blog/:year-:month/:title/"
   allowContent = ['^text/html$', '^text/markdown$']
 
 [imaging]
-# For filter options see https://github.com/disintegration/imaging
 resampleFilter = "Lanczos"
-quality = 86
 anchor = "smart"
+  [imaging.jpeg]
+    quality = 86
+  [imaging.webp]
+    compression = 'lossy'
+    hint = 'photo'
+    method = 2
+    quality = 86
+    useSharpYuv = false
+  [imaging.avif]
+    compression = 'lossy'
+    encoderSpeed = 10
+    hint = 'photo'
+    quality = 70
 
 # Allow raw html in markdown files
 # [markup.goldmark.renderer]
