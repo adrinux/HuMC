@@ -1,6 +1,6 @@
 # Option used in all environments
 
-languageCode = "en-GB"
+Locale = "en-GB"
 title = "Bunait"
 description = "A web site built with Hugo & HuMC"
 
