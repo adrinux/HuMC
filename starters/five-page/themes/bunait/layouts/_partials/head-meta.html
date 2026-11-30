@@ -2,28 +2,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ if .Title }}{{ .Title }} - {{ end }}{{ .Site.Title }}</title>
 
-{{- if hugo.IsServer -}}
-{{ $postcssed := resources.Get "css/main.css" | resources.PostCSS (dict "inlineImports" true) }}
-<link rel="stylesheet" href="{{ $postcssed.Permalink }}">
-{{ $postcssed := resources.Get "css/chroma.css" }}
-<link rel="stylesheet" href="{{ $postcssed.Permalink }}">
-{{- else -}}
-{{ $postcssed := resources.Get "css/main.css" | resources.PostCSS (dict "inlineImports" true) | minify | fingerprint }}
-<link rel="stylesheet" href="{{ $postcssed.Permalink }}" integrity="{{ $postcssed.Data.Integrity }}" crossorigin="anonymous">
-{{ $postcssed := resources.Get "css/chroma.css" | minify | fingerprint }}
-<link rel="stylesheet" href="{{ $postcssed.Permalink }}" integrity="{{ $postcssed.Data.Integrity }}" crossorigin="anonymous">
-{{- end -}}
+{{ partial "css.html" . }}
 
-{{- if eq .Type "styleguide" -}}
-{{- if hugo.IsServer -}}
-{{ $guidecss := resources.Get "css/styleguide.css" | resources.PostCSS (dict "inlineImports" true) }}
-<link rel="stylesheet" href="{{ $guidecss.Permalink }}">
-{{- else -}}
-{{ $guidecss := resources.Get "css/styleguide.css" | resources.PostCSS (dict "inlineImports" true) | minify | fingerprint }}
-<link rel="stylesheet" href="{{ $guidecss.Permalink }}" integrity="{{ $guidecss.Data.Integrity }}"
-  crossorigin="anonymous">
-{{- end -}}
-{{- end -}}
 <meta name="description" content="{{ site.Params.Description }}">
 
 {{ partial "opengraph.html" . }}
