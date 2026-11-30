@@ -138,6 +138,10 @@ Deployment will be assumed to be via Git.
 
 For example, add a post commit script to your git repository that deploys code from the staging branch to a staging site and ditto for production.
 
+### Archiving a site
+
+Run `hum -a SITENAME`. The archive will be found in a `.zipped-sites` directory.
+
 ## List of available hum commands
 
 - `hum -s` Check hum setup.
