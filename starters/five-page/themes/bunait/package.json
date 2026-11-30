@@ -2,10 +2,18 @@
   "name": "bunait",
   "version": "1.1.0",
   "description": "A hugo theme",
-  "main": "postcss.config.js",
+  "main": "postcss.config.mjs",
   "directories": {
     "doc": "doc"
   },
+  "browserslist": [
+    "defaults",
+    "> 0.2%",
+    "last 2 versions",
+    "Firefox ESR",
+    "not dead",
+    "maintained node versions"
+  ],
   "devDependencies": {
     "acorn": "^8.19.0",
     "browserslist": "^4.29.6",
