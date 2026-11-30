@@ -28,7 +28,7 @@ blog = "/blog/:year-:month/:title/"
   [security.node]
     [security.node.permissions]
       allowRead = ['.', '/**/browserslist-stats.json']
-      # Fix for Browserslist searching through filesystem, see
+      # Fix for security error due to Browserslist searching through filesystem, see
       # https://discourse.gohugo.io/t/security-error-with-the-new-0-161-0-security-for-postcss/57186/20
 
 [imaging]
