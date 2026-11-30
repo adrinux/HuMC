@@ -23,6 +23,9 @@ pygmentsCodefences = true
 [permalinks]
 blog = "/blog/:year-:month/:title/"
 
+[security]
+  allowContent = ['^text/html$', '^text/markdown$']
+
 [imaging]
 # For filter options see https://github.com/disintegration/imaging
 resampleFilter = "Lanczos"
