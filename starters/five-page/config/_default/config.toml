@@ -49,8 +49,8 @@ anchor = "smart"
     quality = 70
 
 # Allow raw html in markdown files
-# [markup.goldmark.renderer]
-# unsafe = true
+[markup.goldmark.renderer]
+unsafe = true
 
 # Personal/Organizational Params
 [params.social]
