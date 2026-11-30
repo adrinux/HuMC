@@ -25,6 +25,11 @@ blog = "/blog/:year-:month/:title/"
 
 [security]
   allowContent = ['^text/html$', '^text/markdown$']
+  [security.node]
+    [security.node.permissions]
+      allowRead = ['.', '/**/browserslist-stats.json']
+      # Fix for Browserslist searching through filesystem, see
+      # https://discourse.gohugo.io/t/security-error-with-the-new-0-161-0-security-for-postcss/57186/20
 
 [imaging]
 resampleFilter = "Lanczos"
