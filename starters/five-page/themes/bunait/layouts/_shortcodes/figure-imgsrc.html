@@ -11,18 +11,12 @@ https://laurakalbag.com/processing-responsive-images-with-hugo/*/}}
 {{ $src := .Page.Resources.GetMatch (printf "*%s*" (.Get "src")) }}
 {{ if $src }}
 {{/* resize the src image to the given sizes */}}
-{{ $femto := ($src.Resize "320x") }}
-{{ $nano := ($src.Resize "360x") }}
-{{ $micro :=($src.Resize "380x") }}
-{{ $mini := ($src.Resize "420x") }}
-{{ $midi := ($src.Resize "480x") }}
-{{ $small := ($src.Resize "640x") }}
-{{ $medium := ($src.Resize "768x") }}
-{{ $large := ($src.Resize "1080x") }}
-{{ $xlarge := ($src.Resize "1280x") }}
-{{ $wide := ($src.Resize "1366x") }}
-{{ $xwide := ($src.Resize "1920x") }}
-{{ $max := ($src.Resize "2560x") }}
+{{ $mini := ($src.Resize "400x") }}
+{{ $small := ($src.Resize "600x") }}
+{{ $medium := ($src.Resize "800x") }}
+{{ $large := ($src.Resize "1200x") }}
+{{ $wide := ($src.Resize "1600x") }}
+{{ $max := ($src.Resize "2400x") }}
 
 
 {{/* only use images smaller than or equal to the src (original) image size, don't upscale src */}}
@@ -31,41 +25,23 @@ https://laurakalbag.com/processing-responsive-images-with-hugo/*/}}
 <figure {{ with .Get "class" }}class="{{.}}" {{ end }}>
   {{ with .Get "link"}}<a href="{{.}}">{{ end }}
     <img {{ with .Get "loadingAttribute" }}loading="{{.}}" {{ else }} loading="lazy" {{ end }} srcset="
-      {{ if ge $src.Width " 320" }}
-        {{ with $femto.RelPermalink }}{{.}} 320w{{ end }}
+      {{ if ge $src.Width "400" }}
+        {{ with $mini.RelPermalink }},{{.}} 400w{{ end }}
       {{ end }}
-      {{ if ge $src.Width "360" }}
-        {{ with $nano.RelPermalink }},{{.}} 360w{{ end }}
+      {{ if ge $src.Width "600" }}
+        {{ with $small.RelPermalink }},{{.}} 600w{{ end }}
       {{ end }}
-      {{ if ge $src.Width "380" }}
-        {{ with $micro.RelPermalink }},{{.}} 380w{{ end }}
+      {{ if ge $src.Width "800" }}
+        {{ with $medium.RelPermalink }},{{.}} 800w{{ end }}
       {{ end }}
-      {{ if ge $src.Width "420" }}
-        {{ with $mini.RelPermalink }},{{.}} 420w{{ end }}
+      {{ if ge $src.Width "1200" }}
+        {{ with $xlarge.RelPermalink }},{{.}} 1200w{{ end }}
       {{ end }}
-      {{ if ge $src.Width "480" }}
-        {{ with $midi.RelPermalink }},{{.}} 480w{{ end }}
+      {{ if ge $src.Width "1600" }}
+        {{ with $xwide.RelPermalink }},{{.}} 1600w{{ end }}
       {{ end }}
-      {{ if ge $src.Width "640" }}
-        {{ with $small.RelPermalink }},{{.}} 640w{{ end }}
-      {{ end }}
-      {{ if ge $src.Width "768" }}
-        {{ with $medium.RelPermalink }},{{.}} 768w{{ end }}
-      {{ end }}
-      {{ if ge $src.Width "1080" }}
-        {{ with $large.RelPermalink }},{{.}} 1080w{{ end }}
-      {{ end }}
-      {{ if ge $src.Width "1280" }}
-        {{ with $xlarge.RelPermalink }},{{.}} 1280w{{ end }}
-      {{ end }}
-      {{ if ge $src.Width "1366" }}
-        {{ with $wide.RelPermalink }},{{.}} 1366w{{ end }}
-      {{ end }}
-      {{ if ge $src.Width "1920" }}
-        {{ with $xwide.RelPermalink }},{{.}} 1920w{{ end }}
-      {{ end }}
-      {{ if ge $src.Width "2560" }}
-        {{ with $max.RelPermalink }},{{.}} 2560w {{ end }}
+      {{ if ge $src.Width "2400" }}
+        {{ with $max.RelPermalink }},{{.}} 2400w {{ end }}
       {{ end }}
       " {{ with .Get "sizes" }}sizes="{{.}}" {{ else }}sizes="100vw" {{ end }} {{ with .Get "class" }}class="{{.}}" {{ end }}{{ if or (.Get "alt" ) (.Get "caption" ) }}alt="{{ with .Get " alt"}}{{.}}
     {{else}}{{ .Get "caption" }}{{ end }}" {{ end }} />
