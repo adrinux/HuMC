@@ -1,0 +1,31 @@
+/* Multiformat Responsive Images with srcset */
+/* Inspired by https://pawelgrzybek.com/seamless-generation-of-webp-and-avif-images-in-hugo/ */
+
+<picture>
+  {{- $destination := .Destination -}}
+  {{- $extension := path.Ext $destination -}}
+  {{- $image := .Page.Resources.Get $destination -}}
+  {{- $altText := .Text -}}
+
+  {{- $formats := slice -}}
+  {{- if in (slice ".jpg" ".jpeg" ".png") (lower $extension) -}}
+    {{- $formats = slice "avif" "webp" -}}
+  {{- end -}}
+
+  {{- with $image -}}
+    {{- range $format := $formats -}}
+    <source srcset="{{- ($image.Process $format).Permalink -}}" type="image/{{- $format -}}">
+    {{- end -}}
+  {{- end -}}
+
+  {{- with $image -}}
+    <img
+      src="{{- .Permalink -}}"
+      alt="{{- $altText -}}"
+      loading="lazy"
+      decoding="async"
+      width="{{- .Width -}}"
+      height="{{- .Height -}}"
+    />
+  {{- end -}}
+</picture>
