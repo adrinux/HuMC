@@ -25,24 +25,12 @@ https://laurakalbag.com/processing-responsive-images-with-hugo/*/}}
 <figure {{ with .Get "class" }}class="{{.}}" {{ end }}>
   {{ with .Get "link"}}<a href="{{.}}">{{ end }}
     <img {{ with .Get "loadingAttribute" }}loading="{{.}}" {{ else }} loading="lazy" {{ end }} srcset="
-      {{ if ge $src.Width "400" }}
-        {{ with $mini.RelPermalink }},{{.}} 400w{{ end }}
-      {{ end }}
-      {{ if ge $src.Width "600" }}
-        {{ with $small.RelPermalink }},{{.}} 600w{{ end }}
-      {{ end }}
-      {{ if ge $src.Width "800" }}
-        {{ with $medium.RelPermalink }},{{.}} 800w{{ end }}
-      {{ end }}
-      {{ if ge $src.Width "1200" }}
-        {{ with $xlarge.RelPermalink }},{{.}} 1200w{{ end }}
-      {{ end }}
-      {{ if ge $src.Width "1600" }}
-        {{ with $xwide.RelPermalink }},{{.}} 1600w{{ end }}
-      {{ end }}
-      {{ if ge $src.Width "2400" }}
-        {{ with $max.RelPermalink }},{{.}} 2400w {{ end }}
-      {{ end }}
+      {{ if ge $src.Width "400" }}{{ with $mini.RelPermalink }},{{.}} 400w{{ end }}{{ end }}
+      {{ if ge $src.Width "600" }}{{ with $small.RelPermalink }},{{.}} 600w{{ end }}{{ end }}
+      {{ if ge $src.Width "800" }}{{ with $medium.RelPermalink }},{{.}} 800w{{ end }}{{ end }}
+      {{ if ge $src.Width "1200" }}{{ with $large.RelPermalink }},{{.}} 1200w{{ end }}{{ end }}
+      {{ if ge $src.Width "1600" }}{{ with $wide.RelPermalink }},{{.}} 1600w{{ end }}{{ end }}
+      {{ if ge $src.Width "2400" }}{{ with $max.RelPermalink }},{{.}} 2400w {{ end }}{{ end }}
       " {{ with .Get "sizes" }}sizes="{{.}}" {{ else }}sizes="100vw" {{ end }} {{ with .Get "class" }}class="{{.}}" {{ end }}{{ if or (.Get "alt" ) (.Get "caption" ) }}alt="{{ with .Get " alt"}}{{.}}
     {{else}}{{ .Get "caption" }}{{ end }}" {{ end }} />
     {{ if .Get "link"}}</a>{{ end }}
