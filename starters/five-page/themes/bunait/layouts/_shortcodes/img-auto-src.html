@@ -4,7 +4,8 @@
 */}}
 
 {{/* Modified from Laura Kalbag's original, see:
-    https://laurakalbag.com/processing-responsive-images-with-hugo/*/}}
+    https://laurakalbag.com/processing-responsive-images-with-hugo/ */}}
+
 {{/* get file that matches the filename as specified as src="" in shortcode */}}
 {{ $src := .Page.Resources.GetMatch (printf "*%s*" (.Get "src")) }}
 {{ if $src }}

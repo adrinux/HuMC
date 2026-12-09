@@ -1,31 +1,32 @@
-/* Multiformat Responsive Images with srcset */
-/* Inspired by https://pawelgrzybek.com/seamless-generation-of-webp-and-avif-images-in-hugo/ */
+{{/* Multiformat Responsive Images with srcset */}}
+{{/* Modified from Laura Kalbag's original, see:
+    https://laurakalbag.com/processing-responsive-images-with-hugo/ */}}
+{{/* Multiformat inspired by https://pawelgrzybek.com/seamless-generation-of-webp-and-avif-images-in-hugo/ */}}
 
 <picture>
-  {{- $destination := .Destination -}}
-  {{- $extension := path.Ext $destination -}}
-  {{- $image := .Page.Resources.Get $destination -}}
-  {{- $altText := .Text -}}
+  {{/* Get file that matches the filename as specified as src="" in shortcode */}}
+  {{- $src := .Page.Resources.GetMatch (printf "*%s*" (.Get "src")) -}}
+  {{/* Get the file extension of the src image */}}
+  {{- $extension := path.Ext $src -}}
 
   {{- $formats := slice -}}
   {{- if in (slice ".jpg" ".jpeg" ".png") (lower $extension) -}}
     {{- $formats = slice "avif" "webp" -}}
   {{- end -}}
 
-  {{- with $image -}}
+  {{- with $src -}}
     {{- range $format := $formats -}}
-    <source srcset="{{- ($image.Process $format).Permalink -}}" type="image/{{- $format -}}">
+    <source srcset="{{- ($src.Process $format).RelPermalink -}}" type="image/{{- $format -}}" />
     {{- end -}}
   {{- end -}}
 
-  {{- with $image -}}
     <img
-      src="{{- .Permalink -}}"
-      alt="{{- $altText -}}"
-      loading="lazy"
+      src="{{- $src.RelPermalink -}}"
+      alt="{{- .Get "alt" -}}"
+      {{ with .Get "class" }}class="{{.}}" {{ end }}
+      {{ with .Get "loadingAttribute" }}loading="{{.}}" {{ else }} loading="lazy" {{ end }}
       decoding="async"
-      width="{{- .Width -}}"
-      height="{{- .Height -}}"
+      width="{{- $src.Width -}}"
+      height="{{- $src.Height -}}"
     />
-  {{- end -}}
 </picture>

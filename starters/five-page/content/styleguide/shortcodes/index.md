@@ -40,11 +40,37 @@ These shortcodes are included with this theme.
 
 ----
 
+#### Multi format responsive images with image srcset
+
+Uses Hugo's built in image processing to create multiple formats of different sizes.
+
+##### Picture shortcode
+
+```golang
+{{</*picture
+  src="example.jpg"
+  alt="Description of example photo"
+  class="normal"
+  loadingAttribute="lazy"
+  sizes="100vw"
+*/>}}
+```
+
+##### Example picture output
+
+{{< picture
+  src="example.jpg"
+  alt="Description of example photo"
+  class="normal"
+  loadingAttribute="lazy"
+  sizes="100vw"
+>}}
+
 #### Responsive Images with image srcset
 
 MDN documentation for image [srcset](https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images#Resolution_switching_Different_sizes).
 
-Two available shortcodes, imgsrc requires externally generated resized images. img-auto-src will use Hugo's built in image processing to create the resized images.
+img-auto-src will use Hugo's built in image processing to create the resized images.
 
 ----
 
