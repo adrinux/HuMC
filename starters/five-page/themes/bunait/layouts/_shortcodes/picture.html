@@ -3,30 +3,30 @@
     https://laurakalbag.com/processing-responsive-images-with-hugo/ */}}
 {{/* Multiformat inspired by https://pawelgrzybek.com/seamless-generation-of-webp-and-avif-images-in-hugo/ */}}
 
+{{/* Get file that matches the filename as specified as src="" in shortcode */}}
+{{- $src := .Page.Resources.GetMatch (printf "*%s*" (.Get "src")) -}}
+
+{{/* Resize the src image to the given sizes */}}
+{{ $mini := ($src.Resize "400x") }}
+{{ $small := ($src.Resize "600x") }}
+{{ $medium := ($src.Resize "800x") }}
+{{ $large := ($src.Resize "1200x") }}
+{{ $wide := ($src.Resize "1600x") }}
+{{ $max := ($src.Resize "2400x") }}
+
 <picture>
-  {{/* Get file that matches the filename as specified as src="" in shortcode */}}
-  {{- $src := .Page.Resources.GetMatch (printf "*%s*" (.Get "src")) -}}
-  {{/* Get the file extension of the src image */}}
-  {{- $extension := path.Ext $src -}}
+  <source srcset="{{- ($src.Process "avif").RelPermalink -}}" type="image/avif" />
 
-  {{- $formats := slice -}}
-  {{- if in (slice ".jpg" ".jpeg" ".png") (lower $extension) -}}
-    {{- $formats = slice "avif" "webp" -}}
-  {{- end -}}
 
-  {{- with $src -}}
-    {{- range $format := $formats -}}
-    <source srcset="{{- ($src.Process $format).RelPermalink -}}" type="image/{{- $format -}}" />
-    {{- end -}}
-  {{- end -}}
+  <source srcset="{{- ($src.Process "webp").RelPermalink -}}" type="image/webp" />
 
-    <img
-      src="{{- $src.RelPermalink -}}"
-      alt="{{- .Get "alt" -}}"
-      {{ with .Get "class" }}class="{{.}}" {{ end }}
-      {{ with .Get "loadingAttribute" }}loading="{{.}}" {{ else }} loading="lazy" {{ end }}
-      decoding="async"
-      width="{{- $src.Width -}}"
-      height="{{- $src.Height -}}"
-    />
+  <img
+    src="{{ if ge $src.Width "800" }}{{ with $medium.RelPermalink }}{{.}} 800w{{ end }}{{ end }}"
+    alt="{{- .Get "alt" -}}"
+    {{ with .Get "class" }}class="{{.}}" {{ end }}
+    {{ with .Get "loadingAttribute" }}loading="{{.}}" {{ else }} loading="lazy" {{ end }}
+    decoding="async"
+    width="{{- $src.Width -}}"
+    height="{{- $src.Height -}}"
+  />
 </picture>

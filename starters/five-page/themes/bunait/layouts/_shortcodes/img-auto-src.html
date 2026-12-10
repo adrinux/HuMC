@@ -39,6 +39,6 @@
   height="{{ $medium.Height }}"
   alt="{{.Get "alt"}}"
   {{ with .Get "class" }}class="{{.}}" {{ end }}
-  src="{{ if ge $src.Width "768" }}{{ with $medium.RelPermalink }}{{.}} 768w{{ end }}{{ end }}">
+  src="{{ if ge $src.Width "800" }}{{ with $medium.RelPermalink }}{{.}} 800w{{ end }}{{ end }}">
 
 {{ end }}
