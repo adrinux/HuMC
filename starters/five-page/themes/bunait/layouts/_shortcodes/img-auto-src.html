@@ -34,7 +34,7 @@
     (min-width: 1024px) 30vw"
   {{ else if in .Params.class "inline"}} sizes="(max-width: 745px) 320w,
     (min-width: 746px) 480w, 346px"
-  {{ else }} sizes="100vw" {{ end }}
+  {{ else }} sizes="auto, 100vw" {{ end }}
   width="{{ $medium.Width }}"
   height="{{ $medium.Height }}"
   alt="{{.Get "alt"}}"
