@@ -48,7 +48,7 @@
       alt="{{- $alt -}}"
       {{ with .Get "class" }}class="{{.}}" {{ end }}
       {{ with .Get "loadingAttribute" }}loading="{{.}}" {{ else }} loading="lazy" {{ end }}
-      decoding="async"
+      {{ with .Get "loadingAttribute" }}fetchpriority="high"{{ end }}
       width="{{- $src.Width -}}"
       height="{{- $src.Height -}}"
     />
