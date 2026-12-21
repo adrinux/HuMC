@@ -14,13 +14,13 @@ Hugo shortcode example output. View <code>test-site/content/styleguide/shortcode
 
 ### Hugo built in Shortocdes
 
-See Hugo [shortcode documentation](https://gohugo.io/content-management/shortcodes/) for full list. Here are two common shortcodes.
+See Hugo [shortcode documentation](https://gohugo.io/shortcodes/) for full list. Here are two common shortcodes.
 
 ----
 
 #### figure
 
-HTML Figure element with caption. For full list of attributes see [Figure shortcode documentation](https://gohugo.io/content-management/shortcodes/#figure).
+HTML Figure element with caption. For full list of attributes see [Figure shortcode documentation](https://gohugo.io/shortcodes/figure/).
 
 {{< figure src="https://via.placeholder.com/200/c9177e.png" title="Placeholder Image" alt="Hugo pink via.placeholder.com image">}}
 
@@ -28,7 +28,7 @@ HTML Figure element with caption. For full list of attributes see [Figure shortc
 
 #### param
 
-Param grabs values set in front page matter. [Param shortcode documentation](https://gohugo.io/content-management/shortcodes/#param)
+Param grabs values set in front page matter. [Param shortcode documentation](https://gohugo.io/shortcodes/param/)
 
 This page's weight is set to: {{< param weight >}}.
 
@@ -52,7 +52,6 @@ Uses Hugo's built in image processing to create multiple formats of different si
   alt="Description of example photo"
   class="inline"
   loadingAttribute="lazy"
-  sizes="100vw"
 */>}}
 ```
 
@@ -63,7 +62,6 @@ Uses Hugo's built in image processing to create multiple formats of different si
   alt="Description of example photo"
   class="inline"
   loadingAttribute="lazy"
-  sizes="100vw"
 >}}
 
 #### Responsive Images with image srcset
@@ -80,7 +78,7 @@ img-auto-src will use Hugo's built in image processing to create the resized ima
 {{</*img-auto-src
   src="example.jpg"
   alt="Description of example photo"
-  class="normal"
+  class="inline"
   loadingAttribute="lazy"
   sizes="100vw"
 */>}}
@@ -91,7 +89,7 @@ img-auto-src will use Hugo's built in image processing to create the resized ima
 {{< img-auto-src
   src="example.jpg"
   alt="Description of example photo"
-  class="normal"
+  class="inline"
   loadingAttribute="lazy"
   sizes="100vw"
 >}}
