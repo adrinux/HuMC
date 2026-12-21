@@ -14,12 +14,8 @@
 {{- $setSizes := slice "400" "600" "800" "1200" "1600" "2400" -}}
 {{- $sizes := default "auto" -}}
 {{/* Set sizes attribute according to css class */}}
-{{- if in .Params.class "small" -}}
-  {{- $sizes = "(min-width: 320px) 320w, 200px" -}}
-{{- else if in .Params.class "wide" -}}
-  {{- $sizes = "(max-width: 600px) 90vw, (max-width: 1200px) 80vw, (min-width: 1200px) 70vw" -}}
-{{- else if in .Params.class "inline" -}}
-  {{- $sizes = "(max-width: 800px) 800w,(min-width: 801px) 1200w, 400px" -}}
+{{- if in .Params.class "hero" -}}
+  {{- $sizes = "(max-width: 600px) 100vw, (max-width: 1200px) 80vw, (min-width: 1200px) 70vw" -}}
 {{- end -}}
 
 <picture>

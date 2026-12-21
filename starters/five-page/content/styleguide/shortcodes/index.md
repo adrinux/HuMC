@@ -46,12 +46,14 @@ Uses Hugo's built in image processing to create multiple formats of different si
 
 ##### Picture shortcode
 
+The loadingAttribute is optional and should only be set if the value is `eager`. The default is lazy loading.
+
 ```golang
 {{</*picture
   src="example.jpg"
   alt="Description of example photo"
   class="inline"
-  loadingAttribute="lazy"
+  loadingAttribute="eager"
 */>}}
 ```
 
@@ -61,7 +63,6 @@ Uses Hugo's built in image processing to create multiple formats of different si
   src="example.jpg"
   alt="Description of example photo"
   class="inline"
-  loadingAttribute="lazy"
 >}}
 
 #### Responsive Images with image srcset
