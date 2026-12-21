@@ -50,7 +50,7 @@ Uses Hugo's built in image processing to create multiple formats of different si
 {{</*picture
   src="example.jpg"
   alt="Description of example photo"
-  class="normal"
+  class="inline"
   loadingAttribute="lazy"
   sizes="100vw"
 */>}}
@@ -61,7 +61,7 @@ Uses Hugo's built in image processing to create multiple formats of different si
 {{< picture
   src="example.jpg"
   alt="Description of example photo"
-  class="normal"
+  class="inline"
   loadingAttribute="lazy"
   sizes="100vw"
 >}}
